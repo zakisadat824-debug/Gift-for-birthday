@@ -1,0 +1,232 @@
+* { margin:0; padding:0; font-family:Arial; }
+
+body {
+    background: linear-gradient(#ffe6f0,#fff);
+    overflow:hidden;
+}
+
+.screen { display:none; height:100vh; position:relative; }
+.screen.active { display:flex; justify-content:center; align-items:center; flex-direction:column; }
+
+/* LOGIN CARD */
+.login-card {
+    position:relative;
+    background:white;
+    padding:40px;
+    width:300px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.login-card input {
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:20px;
+    border:1px solid #ccc;
+}
+
+.login-card button {
+    background:#ff5fa2;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* FLOWERS ATTACHED */
+.flower {
+    position:absolute;
+    font-size:2rem;
+}
+.flower.tl { top:-15px; left:-15px; }
+.flower.br { bottom:-15px; right:-15px; }
+
+/* FRAGMENTS */
+.fragment {
+    position:absolute;
+    font-size:2rem;
+    animation: gather 2s forwards;
+}
+.f1{top:0;left:0;}
+.f2{top:0;right:0;}
+.f3{bottom:0;left:0;}
+.f4{bottom:0;right:0;}
+
+@keyframes gather {
+    to { transform:translate(50vw,50vh) scale(0); opacity:0; }
+}
+
+/* BIRTHDAY */
+#birthday { text-align:center; }
+
+.heart {
+    font-size:6rem;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+#bigText {
+    font-size:3rem;
+    color:#e91e63;
+    animation: slideDown 3s forwards;
+}
+
+@keyframes slideDown {
+    from { transform:translateY(-200px); }
+    to { transform:translateY(0); }
+}
+
+.panda {
+    font-size:5rem;
+    animation: cheer 1.5s infinite alternate;
+}
+
+@keyframes cheer {
+    from { transform:scale(1); }
+    to { transform:scale(1.1); }
+}
+
+.message {
+    background:white;
+    width:320px;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    transition:transform 1s;
+}
+
+.closed {
+    transform:scaleY(0.1);
+    cursor:pointer;
+}
+/* 🌸 MAGIC PROCEED BUTTON (WELCOME PAGE) */
+#welcome button {
+    position: relative;
+    padding: 14px 52px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #ff5fa2, #ff9acb);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 12px 25px rgba(255, 95, 162, 0.45);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    animation: proceedGlow 2.5s infinite alternate;
+}
+
+/* 🌸 FLOWERS INSIDE BUTTON */
+#welcome button::before,
+#welcome button::after {
+    content: "🌸";
+    position: absolute;
+    font-size: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.9;
+    transition: transform 0.5s ease;
+}
+
+#welcome button::before {
+    left: 16px;
+}
+
+#welcome button::after {
+    right: 16px;
+}
+
+/* ✨ HOVER MAGIC */
+#welcome button:hover {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 20px 40px rgba(255, 95, 162, 0.7);
+    background: linear-gradient(135deg, #ff4081, #ff80ab);
+}
+
+/* 🌸 FLOWERS MOVE */
+#welcome button:hover::before {
+    transform: translate(-10px, -50%) rotate(-15deg);
+}
+
+#welcome button:hover::after {
+    transform: translate(10px, -50%) rotate(15deg);
+}
+
+/* 💖 GLOW ANIMATION */
+@keyframes proceedGlow {
+    0% {
+        box-shadow: 0 0 10px rgba(255, 95, 162, 0.4);
+    }
+    100% {
+        box-shadow: 0 0 30px rgba(255, 95, 162, 0.9);
+    }
+}
+/* 🐼 MESSAGE + PANDA WRAPPER */
+/* Wrapper */
+#messageWrapper {
+    position: relative;
+    width: 320px;
+    margin: 40px auto;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+/* Card */
+#messageCard {
+    background: white;
+    padding: 22px;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    transform-origin: top center;
+    transition: transform 1s ease, box-shadow 0.5s ease;
+    z-index: 2;
+}
+
+/* Closed / compressed */
+#messageCard.closed {
+    transform: scaleY(0.05);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* Opened */
+#messageCard.opened {
+    transform: scaleY(1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* Panda holding card */
+#pandaHolding {
+    position: absolute;
+    bottom: -30px; /* adjust so hands are at bottom of card */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 1s ease;
+    z-index: 1;
+}
+
+/* Panda head */
+#pandaHead {
+    font-size: 3rem;
+}
+
+/* Panda hands */
+#pandaHands {
+    font-size: 2rem;
+    margin-top: -10px; /* pull hands closer to card */
+}
+
+/* Slide panda hands down when card opens */
+#messageCard.opened + #pandaHolding {
+    transform: translate(-50%, 50px);
+}
+
